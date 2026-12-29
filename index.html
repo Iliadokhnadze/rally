@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#71848e">
+  <title>Rally: Frostwood Stage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="Frostwood rally stage">
+    <div id="scene"></div>
+    <div class="vignette"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Frostwood Rally home"><span class="brand-mark">F</span><span>FROSTWOOD<span class="brand-sub">WINTER STAGE 04</span></span></a>
+      <div class="stage-label"><span class="live-dot"></span> SNOWFALL PASS · 08:10 AM</div>
+      <button id="sound-button" class="sound-button" type="button" aria-label="Toggle sound"><span class="sound-icon">♫</span><span id="sound-label">SOUND ON</span></button>
+    </header>
+
+    <section class="stage-info">
+      <div class="eyebrow">SS04 <span>—</span> FROSTWOOD RALLY</div>
+      <h1>Into the <em>Frost.</em></h1>
+      <p>Fresh powder. Frozen bends. Find your line.</p>
+    </section>
+
+    <section class="race-hud" aria-label="Race telemetry">
+      <div class="telemetry">
+        <div class="speed-block"><span class="hud-label">SPEED</span><div><span id="speed">000</span><small> KM/H</small></div></div>
+        <div class="telemetry-divider"></div>
+        <div class="gear-block"><span class="hud-label">GEAR</span><strong id="gear">N</strong></div>
+        <div class="rpm-block"><span class="hud-label">ENGINE RPM</span><div class="rpm-track"><i id="rpm-fill"></i></div><strong id="rpm">1,200</strong></div>
+      </div>
+      <div class="race-stats">
+        <div><span class="hud-label">STAGE TIME</span><strong id="timer">00:00.000</strong></div>
+        <div><span class="hud-label">NEXT SPLIT</span><strong id="split">01 <small>/ 04</small></strong></div>
+        <div class="surface-readout"><span class="hud-label">SURFACE</span><strong><i id="surface-dot"></i><span id="surface">PACKED SNOW</span></strong></div>
+      </div>
+    </section>
+
+    <div id="checkpoint" class="checkpoint"><span class="checkpoint-line"></span><span id="checkpoint-label">START LINE</span><span class="checkpoint-line"></span></div>
+
+    <footer class="bottom-ui">
+      <div class="controls-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="hint-text">DRIVE</span><span class="key space-key">SPACE</span><span class="hint-text">HANDBRAKE</span><span class="key">C</span><span class="hint-text">CAMERA</span></div>
+      <div class="bottom-right"><span id="view-label">DRIFT CAM</span><span class="bottom-separator"></span><span>R <small>RESET</small></span></div>
+    </footer>
+
+    <div id="start-screen" class="start-screen">
+      <div class="start-card">
+        <div class="card-kicker"><span class="live-dot"></span> STAGE READY</div>
+        <h2>The pass<br><em>is waiting.</em></h2>
+        <p>Fresh snow, frozen corners. Let the car move beneath you.</p>
+        <button id="start-button" class="start-button" type="button"><span>START STAGE</span><b>↗</b></button>
+        <div class="start-controls"><span>WASD / ARROWS</span><span>DRIVE</span><span>SPACE</span><span>SLIDE</span></div>
+      </div>
+      <div class="start-caption">A ONE-LAP RUN THROUGH THE WINTER PASS</div>
+    </div>
+
+    <div class="message" id="message" aria-live="polite"></div>
+  </main>
+</body>
+</html>

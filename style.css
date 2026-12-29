@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+  --paper: #e9eee4;
+  --muted: rgba(226, 233, 219, .55);
+  --lime: #c7e9f4;
+  --mono: "DM Mono", monospace;
+  --display: "Barlow Condensed", Impact, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #17212a; }
+body { color: var(--paper); font-family: var(--display); }
+button { font: inherit; }
+#game, #scene { position: relative; width: 100%; height: 100%; overflow: hidden; }
+#scene canvas { display: block; width: 100%; height: 100%; }
+
+.vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(11,18,24,.57) 0%, transparent 25%, transparent 66%, rgba(9,15,21,.62) 100%), radial-gradient(ellipse at 50% 43%, transparent 35%, rgba(10,17,24,.23) 100%); }
+.topbar { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 78px; padding: 0 5.2vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(240,245,231,.12); }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--paper); font-size: 17px; font-weight: 700; letter-spacing: .11em; line-height: .91; }
+.brand-mark { width: 31px; height: 31px; display: grid; place-items: center; color: #17212a; background: var(--lime); font-size: 22px; font-style: italic; font-weight: 800; clip-path: polygon(0 0,100% 0,100% 78%,75% 100%,0 100%); }
+.brand-sub { display: block; margin-top: 6px; color: var(--muted); font: 9px var(--mono); letter-spacing: .16em; }
+.stage-label, .sound-button { font: 10px var(--mono); letter-spacing: .15em; color: rgba(240,245,231,.78); }
+.live-dot { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 9px rgba(199,243,107,.75); vertical-align: 1px; }
+.sound-button { cursor: pointer; padding: 10px 0 10px 12px; border: 0; background: transparent; }
+.sound-icon { color: var(--lime); margin-right: 7px; font-size: 15px; }
+.stage-info { position: absolute; z-index: 2; left: 8.2vw; top: 24%; pointer-events: none; }
+.eyebrow, .hud-label { color: var(--lime); font: 10px var(--mono); letter-spacing: .17em; }
+.eyebrow span { color: rgba(230,238,222,.45); margin: 0 5px; }
+.stage-info h1 { margin: 12px 0 4px; font-size: clamp(54px, 7.4vw, 108px); font-weight: 600; line-height: .83; letter-spacing: -.035em; text-shadow: 0 3px 28px rgba(0,0,0,.18); }
+.stage-info h1 em, .start-card h2 em { color: var(--lime); font-weight: 400; }
+.stage-info p { margin: 20px 0 0; color: rgba(239,243,231,.73); font-size: 16px; letter-spacing: .035em; }
+
+.race-hud { position: absolute; z-index: 3; left: 5.2vw; bottom: 90px; display: flex; align-items: flex-end; gap: 28px; text-shadow: 0 2px 8px #111a14; }
+.telemetry { display: flex; align-items: flex-end; gap: 18px; }
+.speed-block > div { margin-top: 1px; font-family: var(--display); font-size: 55px; font-weight: 600; line-height: .86; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.speed-block small { font: 10px var(--mono); color: var(--muted); letter-spacing: .1em; }
+.hud-label { display: block; margin-bottom: 6px; color: rgba(226,233,219,.57); font-size: 8px; letter-spacing: .16em; }
+.telemetry-divider { height: 37px; width: 1px; background: rgba(238,243,229,.3); margin-bottom: 1px; }
+.gear-block { min-width: 29px; }
+.gear-block strong { font-size: 35px; line-height: .9; font-weight: 500; }
+.rpm-block { width: 102px; padding-bottom: 1px; }
+.rpm-track { height: 3px; margin: 7px 0 5px; background: rgba(233,238,228,.24); }
+.rpm-track i { display: block; width: 12%; height: 100%; background: var(--lime); transition: width .12s; }
+.rpm-block strong { font: 10px var(--mono); color: rgba(240,245,231,.85); }
+.race-stats { display: flex; align-items: flex-end; gap: 22px; margin-bottom: 3px; padding-left: 25px; border-left: 1px solid rgba(238,243,229,.25); }
+.race-stats strong { display: block; font: 13px var(--mono); letter-spacing: .02em; }
+.race-stats strong small { color: var(--muted); font-size: 9px; }
+.surface-readout strong { display: flex; align-items: center; gap: 6px; font-size: 9px; letter-spacing: .07em; }
+#surface-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+#surface-dot.mud { background: #c5d2d4; }
+#surface-dot.wet { background: #73d1e2; }
+.checkpoint { position: absolute; z-index: 3; top: 48%; left: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; gap: 10px; color: rgba(244,248,237,.65); font: 9px var(--mono); letter-spacing: .22em; text-shadow: 0 1px 6px #25362a; transition: opacity .3s; }
+.checkpoint-line { display: block; width: 20px; height: 1px; background: rgba(199,243,107,.7); }
+.bottom-ui { position: absolute; z-index: 3; bottom: 0; left: 0; right: 0; min-height: 49px; padding: 0 5.2vw; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(240,245,231,.12); color: rgba(237,242,230,.75); font: 9px var(--mono); letter-spacing: .1em; }
+.controls-hint, .bottom-right { display: flex; align-items: center; gap: 5px; }
+.key { min-width: 19px; height: 19px; display: inline-grid; place-items: center; border: 1px solid rgba(231,238,222,.31); color: #f1f5e9; font: 9px var(--mono); }
+.space-key { width: 50px; margin-left: 14px; font-size: 7px; }
+.hint-text { margin: 0 12px 0 4px; color: rgba(230,237,222,.54); font-size: 8px; }
+.bottom-right { gap: 12px; }
+.bottom-right small { color: var(--muted); font-size: 8px; }
+.bottom-separator { height: 15px; width: 1px; background: rgba(237,242,230,.25); }
+
+.start-screen { position: absolute; z-index: 4; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 11vw 3vh 0; background: linear-gradient(90deg,rgba(10,16,22,.15),rgba(10,16,22,.1) 45%,rgba(10,16,22,.58)); transition: opacity .65s, visibility .65s; }
+.start-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.start-card { width: min(330px, 80vw); padding: 27px 28px 22px; border: 1px solid rgba(231,239,222,.2); background: rgba(15,23,30,.78); backdrop-filter: blur(14px); box-shadow: 0 18px 70px rgba(0,0,0,.25); }
+.card-kicker { color: var(--lime); font: 9px var(--mono); letter-spacing: .16em; }
+.start-card h2 { margin: 25px 0 11px; font-size: 55px; line-height: .84; font-weight: 600; letter-spacing: -.025em; }
+.start-card p { max-width: 245px; color: rgba(230,237,225,.67); font-size: 14px; line-height: 1.4; }
+.start-button { width: 100%; height: 47px; margin: 16px 0; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; border: 0; background: var(--lime); color: #18212a; cursor: pointer; font: 700 11px var(--mono); letter-spacing: .13em; transition: background .2s, transform .2s; }
+.start-button:hover { background: #dcff9a; transform: translateY(-2px); }
+.start-button b { font-size: 18px; }
+.start-controls { display: flex; justify-content: space-between; color: rgba(230,237,225,.47); font: 7px var(--mono); letter-spacing: .09em; }
+.start-caption { position: absolute; right: 5.2vw; bottom: 65px; color: rgba(230,237,225,.48); font: 8px var(--mono); letter-spacing: .17em; }
+.message { position: absolute; z-index: 5; left: 50%; top: 30%; transform: translate(-50%,-10px); opacity: 0; color: var(--lime); font: 11px var(--mono); letter-spacing: .15em; text-shadow: 0 2px 8px #111; transition: opacity .2s, transform .2s; pointer-events: none; }
+.message.show { opacity: 1; transform: translate(-50%,0); }
+
+@media (max-width: 720px) {
+  .topbar { height: 62px; padding: 0 5vw; }
+  .stage-label { display: none; }
+  .stage-info { top: 16%; left: 7vw; }
+  .stage-info h1 { font-size: 64px; }
+  .stage-info p { max-width: 230px; font-size: 13px; }
+  .race-hud { left: 6vw; bottom: 69px; gap: 16px; flex-wrap: wrap; }
+  .speed-block > div { font-size: 43px; }
+  .race-stats { gap: 13px; padding-left: 14px; }
+  .race-stats > div:nth-child(2) { display: none; }
+  .bottom-ui { min-height: 42px; padding: 0 5vw; }
+  .controls-hint .hint-text:nth-of-type(2), .controls-hint .hint-text:nth-of-type(3), .controls-hint .space-key, .controls-hint .key:nth-of-type(5) { display: none; }
+  .start-screen { justify-content: center; padding: 0; background: rgba(10,16,22,.28); }
+  .start-card { padding: 24px; }
+  .start-caption { right: 0; left: 0; text-align: center; bottom: 26px; }
+}
